@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>برگهٔ تمرین — چت‌روم با اسم</title><style>
+@page { size: A4; margin: 17mm 16mm 18mm 16mm;
+  @bottom-center { content: counter(page, persian); font-family: 'Vazirmatn','DejaVu Sans'; font-size: 8.5pt; color: #8A98B3; }
+  @top-left { content: 'پشت پردهٔ یک پیام — راهنمای ارائه‌دهنده'; font-family: 'Vazirmatn','DejaVu Sans'; font-size: 7.5pt; color: #9aa6bd; } }
+@page :first { margin: 0; @bottom-center { content: none } @top-left { content: none } }
+html { direction: rtl; }
+body { font-family: 'Vazirmatn', 'DejaVu Sans', sans-serif; font-size: 9.6pt; line-height: 1.85; color: #1B2333; margin: 0; }
+h1 { font-size: 17pt; color: #0F1724; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 1.5pt solid #2EC4B6; break-before: page; }
+h2.sech { font-size: 14pt; color: #0F1724; margin: 18pt 0 6pt; padding-top: 8pt; border-top: 0.8pt solid #DCE2EC; break-after: avoid; }
+.secmeta { break-inside: avoid; }
+h3 { font-size: 11.5pt; color: #0B6E66; margin: 14pt 0 4pt; break-after: avoid; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; break-after: avoid; }
+p { margin: 3pt 0 6pt; text-align: justify; }
+a { color: #0B6E66; text-decoration: none; }
+code { font-family: 'JetBrains Mono','DejaVu Sans Mono', monospace; font-size: 8.4pt; background: #EEF2F7; padding: 0 2.5pt; border-radius: 2pt; direction: ltr; unicode-bidi: isolate; }
+.en { font-family: 'DejaVu Sans', sans-serif; unicode-bidi: isolate; }
+.muted { color: #6B7891; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+pre.code { direction: ltr; text-align: left; font-family: 'JetBrains Mono','DejaVu Sans Mono', monospace; font-size: 7.9pt; line-height: 1.5; background: #F4F6FA; border: 0.6pt solid #DCE2EC; border-radius: 4pt; padding: 7pt 9pt; margin: 4pt 0 8pt; }
+.term { direction: ltr; background: #0F1724; border-radius: 4pt; margin: 4pt 0 6pt; overflow: hidden; break-inside: avoid; }
+.term pre { color: #E8EDF5; font-family: 'JetBrains Mono','DejaVu Sans Mono', monospace; font-size: 7.8pt; line-height: 1.5; padding: 6pt 9pt; text-align: left; }
+.termlabel { direction: rtl; text-align: right; background: #182235; color: #2EC4B6; font-size: 7.8pt; padding: 2pt 9pt; }
+.cap { color: #6B7891; font-size: 8.4pt; margin-top: 0; }
+/* cover */
+.cover { height: 296mm; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; background: #0F1724; color: #E8EDF5; margin: 0; padding: 0 24mm; position: relative; }
+.cover .k { color: #2EC4B6; font-size: 10pt; letter-spacing: 0; }
+.cover .t { font-size: 34pt; font-weight: bold; line-height: 1.4; margin: 8pt 0 4pt; }
+.cover .s { font-size: 13pt; color: #C9D3E3; }
+.cover .line { height: 2pt; background: #F2A93B; width: 70%; margin: 22pt 0; position: relative; }
+.cover .bytes span { display: inline-block; width: 7pt; height: 7pt; background: #F2A93B; margin-left: 9pt; }
+.cover .meta { color: #8A98B3; font-size: 9.5pt; line-height: 2; margin-top: 18pt; }
+/* toc */
+.toc h1 { break-before: page; }
+.toc ul { list-style: none; padding: 0; } .toc li { padding: 2.5pt 0; border-bottom: 0.5pt dotted #D5DBE5; font-size: 10.5pt; }
+.toc li.sub { padding-right: 16pt; font-size: 9.4pt; }
+/* tables */
+table.tbl { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 8.9pt; }
+.tbl th, .tbl td { border-bottom: 0.6pt solid #DCE2EC; padding: 3.5pt 5pt; vertical-align: top; text-align: right; }
+.tbl thead th { background: #0F1724; color: #E8EDF5; font-weight: bold; }
+.tbl tbody th { background: #F4F6FA; width: 28%; font-weight: bold; }
+.tbl tr.sum td { font-weight: bold; border-top: 1pt solid #0F1724; }
+.tbl.compact td, .tbl.compact th { padding: 2pt 5pt; }
+.tbl td.codecell code { white-space: nowrap; font-size: 7.6pt; }
+.tbl tr { break-inside: avoid; }
+.secmeta { width: 100%; border-collapse: collapse; background: #EEF8F7; border-radius: 4pt; margin-bottom: 10pt; font-size: 9pt; }
+.secmeta td { padding: 4pt 8pt; vertical-align: top; }
+.secmeta .k { display: inline-block; min-width: 72pt; color: #0B6E66; font-weight: bold; }
+/* slide cards */
+.slide { border: 0.8pt solid #CBD3E0; border-radius: 6pt; margin: 0 0 12pt; padding: 0 0 6pt; break-inside: auto; }
+.shead { background: #0F1724; color: #E8EDF5; border-radius: 5pt 5pt 0 0; padding: 5pt 9pt; display: flex; align-items: center; gap: 7pt; break-after: avoid; }
+.snum { color: #F2A93B; font-weight: bold; font-size: 9pt; white-space: nowrap; }
+.stitle { font-weight: bold; font-size: 11pt; flex: 1; }
+.chip { font-size: 7.6pt; border-radius: 8pt; padding: 0.5pt 6pt; white-space: nowrap; background: #243049; color: #C9D3E3; }
+.chip.time { background: #243049; }
+.m-term { background: #F2A93B !important; color: #0F1724 !important; }
+.m-ex { background: #2EC4B6 !important; color: #0F1724 !important; }
+.slide > div, .slide > p { margin-left: 9pt; margin-right: 9pt; }
+.sbody { background: #F7F9FC; border-radius: 4pt; padding: 4pt 8pt; margin-top: 7pt; break-inside: avoid; }
+.lbl, .lbl2, .lbl3, .lbl4 { font-size: 7.8pt; font-weight: bold; color: #6B7891; }
+.lbl2 { color: #6B7891; }
+.visual { font-size: 8.6pt; color: #4A566E; margin-top: 5pt; }
+.cue { border-right: none; background: #FFF6E6; border-radius: 4pt; padding: 3pt 8pt; margin-top: 6pt; font-size: 9pt; break-inside: avoid; }
+.cue .lbl3 { color: #A8620A; }
+.cue ul { margin: 0; padding-right: 14pt; }
+.notes { margin-top: 6pt; }
+.notes .lbl4 { color: #0B6E66; }
+.notes p { margin: 2pt 0 5pt; }
+.ask { background: #EEF8F7; border-radius: 4pt; padding: 3pt 8pt; margin-top: 4pt; font-size: 9pt; break-inside: avoid; }
+.ask p { margin: 1pt 0; }
+.trans { color: #4A566E; font-style: italic; margin-top: 4pt; font-size: 9pt; }
+.big { font-size: 10.5pt; font-weight: bold; color: #0F1724; }
+ol { list-style-type: persian; }
+ul.bul, ol.bul, ol.steps, ol.opts, ol.stack, ul.cards { margin: 2pt 0 4pt; padding-right: 16pt; }
+ul.cards li { margin-bottom: 3pt; }
+.rule { font-weight: bold; color: #0B6E66; }
+.quizq { font-weight: bold; }
+.flowline { font-family: 'DejaVu Sans'; font-size: 9pt; color: #0F1724; }
+.flow { color: #A8620A; font-size: 8.4pt; }
+.two { display: flex; gap: 12pt; } .two > div { flex: 1; }
+.terms { display: block; }
+.step { break-inside: auto; }
+.fname { font-family: 'DejaVu Sans Mono'; font-size: 8.6pt; color: #0B6E66; text-align: left; margin-top: 12pt; }
+.titlecard { border: 0.6pt solid #DCE2EC; border-radius: 5pt; padding: 5pt 10pt; margin: 6pt 0; break-inside: avoid; }
+.tc-t { font-weight: bold; font-size: 12pt; } .tc-s { color: #0B6E66; font-size: 9.4pt; }
+.brochure { background: #0F1724; color: #E8EDF5; border-radius: 8pt; padding: 14pt 18pt; margin-top: 8pt; }
+.brochure p { color: #D3DBE8; } .brochure h4 { color: #2EC4B6; } .brochure code { background: #243049; color: #E8EDF5; }
+.b-t { font-size: 22pt; font-weight: bold; } .b-s { color: #2EC4B6; font-size: 11pt; } .b-tag { color: #F2A93B; margin: 8pt 0 2pt; font-size: 10pt; }
+.sw { display: inline-block; width: 28pt; height: 14pt; border-radius: 3pt; border: 0.5pt solid #CBD3E0; vertical-align: middle; }
+ul.refs { padding-right: 14pt; } ul.refs li { margin-bottom: 4pt; break-inside: avoid; } .refname { font-weight: bold; }
+ul.refs a { font-family: 'DejaVu Sans Mono'; font-size: 7.6pt; }
+ul.check { list-style: none; padding: 0; } ul.check li { padding: 2pt 18pt 2pt 0; position: relative; }
+ul.check li::before { content: ''; position: absolute; right: 0; top: 6pt; width: 9pt; height: 9pt; border: 0.9pt solid #0B6E66; border-radius: 2pt; }
+.gl { font-weight: bold; width: 32%; text-align: left; }
+.lead { font-size: 10pt; }
+@page { @top-left { content: "پشت پردهٔ یک پیام — برگهٔ تمرین" } } @page :first { margin: 17mm 16mm 18mm 16mm; @top-left { content: none } }h1.first { break-before: auto; } h1 { break-before: auto; margin-top: 14pt; }</style></head><body>
+<div class="brochure" style="margin-bottom:12pt"><div class="b-t">تمرین: چت‌روم با اسم</div><div class="b-s">پشت پردهٔ یک پیام · Socket Programming</div><div class="b-tag">زمان: ۹ دقیقه · دو نفره · فقط کتابخانهٔ استاندارد پایتون</div></div>
+<h1 class="first">آماده‌سازی</h1><ul class="bul"><li>Python 3.8 یا جدیدتر. با <code>python --version</code> (یا در ویندوز <code>py --version</code>) بررسی کنید.</li><li>از بستهٔ کد جلسه، پوشهٔ <code>exercise</code> را باز کنید: <code>starter_server.py</code> و <code>chat_client.py</code>.</li><li>سه پنجرهٔ ترمینال در همین پوشه باز کنید.</li></ul>
+<pre class="code" dir="ltr">python<span class="w"> </span>starter_server.py<span class="w">        </span><span class="c1"># terminal 1</span>
+python<span class="w"> </span>chat_client.py<span class="w">           </span><span class="c1"># terminal 2</span>
+python<span class="w"> </span>chat_client.py<span class="w">           </span><span class="c1"># terminal 3</span>
+<span class="c1"># macOS / Linux: instead of chat_client.py you can also use:  nc 127.0.0.1 5000</span>
+</pre>
+<h1>مسئله</h1><p>چت‌سروری که در دمو دیدید هر کاربر را با نشانی <code>ip:port</code> نمایش می‌دهد و راهی برای دیدن فهرست حاضران ندارد. کار شما این است که همین سرور را طوری تغییر دهید که هر کاربر با یک اسم مستعار وارد شود و بتواند با دستور <code>/users</code> ببیند چه کسانی آنلاین‌اند.</p><ul class='bul'><li><b>TODO 1 — اسم مستعار:</b> وقتی کلاینتی وصل شد، پیش از ثبت او در فهرست، پیام <code>Choose a nickname:</code> را برایش بفرستید و پاسخش را بخوانید. اگر پاسخ خالی بود، همان <code>ip:port</code> بماند. از آن به بعد پیام‌های او و اعلان‌های ورود و خروجش با این اسم نمایش داده شوند.</li><li><b>TODO 2 — دستور /users:</b> اگر کاربری دقیقاً <code>/users</code> فرستاد، فهرست اسم‌های آنلاین فقط برای خود او فرستاده شود، مثلاً <code>online (2): reza, sara</code>، و این دستور برای بقیه پخش نشود.</li><li><b>TODO 3 — اختیاری:</b> اگر خطی با <code>/</code> شروع شد ولی دستور شناخته‌شده‌ای نبود، فقط برای خود فرستنده پیام <code>unknown command</code> برگردد.</li></ul>
+<h1>قدم‌ها</h1><ol class='bul'><li>فایل <code>exercise/starter_server.py</code> را در ویرایشگر باز کنید و کلمهٔ TODO را جست‌وجو کنید. فقط تابع <code>handle_client</code> تغییر می‌کند.</li><li>سرور را اجرا کنید: <code>python starter_server.py</code>. در دو پنجرهٔ دیگر <code>python chat_client.py</code> را اجرا کنید و مطمئن شوید چت معمولی کار می‌کند.</li><li>TODO 1: درست قبل از بلوک <code>with clients_lock:</code> با <code>send_line</code> اسم را بپرسید و با <code>read_line(reader)</code> جواب را بخوانید. اگر <code>None</code> برگشت، <code>reader</code> و <code>conn</code> را ببندید و <code>return</code> کنید. اگر رشتهٔ خالی نبود، آن را در <code>name</code> بگذارید.</li><li>سرور را با <bdi dir="ltr">Ctrl+C</bdi> ببندید، دوباره اجرا کنید و با دو کلاینت امتحان کنید.</li><li>TODO 2: در حلقهٔ اصلی، پیش از <code>broadcast</code>، بررسی کنید آیا <code>text == "/users"</code>. اسم‌ها را زیر <code>clients_lock</code> در یک فهرست کپی کنید، بیرون از Lock با <code>send_line(conn, ...)</code> بفرستید و <code>continue</code> بزنید.</li><li>دوباره اجرا و امتحان کنید. اگر وقت ماند، سراغ TODO 3 بروید.</li></ol>
+<p>ابزارهایی که در فایل آماده‌اند و لازم نیست خودتان بنویسید:</p><table class='tbl'><tbody><tr><td><code>send_line(conn, text)</code></td><td>یک پیام (یک خط) را برای یک کلاینت می‌فرستد</td></tr><tr><td><code>read_line(reader)</code></td><td>یک پیام را می‌خواند؛ اگر کلاینت رفته باشد <code>None</code> برمی‌گرداند</td></tr><tr><td><code>broadcast(text, sender=conn)</code></td><td>پیام را برای همه به‌جز فرستنده می‌فرستد</td></tr><tr><td><code>clients</code> و <code>clients_lock</code></td><td>فهرست مشترک کلاینت‌ها (Socket ← اسم) و قفل آن</td></tr></tbody></table>
+<h1>خروجی مورد انتظار</h1><div class="term"><pre dir="ltr">$ python chat_client.py                 # first client
+[client] connected 127.0.0.1:54962 -&gt; 127.0.0.1:5000  (Ctrl+C to quit)
+Choose a nickname:
+sara
+welcome, sara! commands: /users
+* reza joined
+/users
+online (2): reza, sara
+salam!
+/foo
+unknown command: /foo
+
+$ nc 127.0.0.1 5000                      # second client
+Choose a nickname:
+reza
+welcome, reza! commands: /users
+[sara] salam!
+* sara left
+
+# server terminal
+[server] chat server listening on 127.0.0.1:5000
+[server] + sara joined (1 online)
+[server] + reza joined (2 online)
+[server] sara: salam!
+[server] - sara left (1 online)</pre></div>
+<h1>اگر گیر کردید</h1><table class='tbl'><thead><tr><th>اگر این را دیدید</th><th>یعنی</th><th>چه کنید</th></tr></thead><tbody><tr><td>پیام‌ها هنوز با ip:port نمایش داده می‌شوند</td><td>بعد از گرفتن اسم، <code>name</code> را عوض نکرده‌اید</td><td><code>name = nickname</code> پیش از ثبت در <code>clients</code></td></tr><tr><td>دستور /users برای همه رفت</td><td>بعد از جواب دادن <code>continue</code> نزده‌اید</td><td>بعد از <code>send_line</code>، <code>continue</code></td></tr><tr><td><code>OSError: [Errno 98] Address already in use</code><br>(<bdi dir="ltr">macOS: Errno 48</bdi> · ویندوز: WinError 10048)</td><td>برنامهٔ دیگری، معمولاً اجرای قبلی همین سرور، پورت را گرفته است.</td><td>پنجرهٔ قبلی را ببندید. با <code>lsof -nP -iTCP:5000</code> یا <code>netstat -ano | findstr :5000</code> صاحب پورت را پیدا کنید، یا موقتاً پورت دیگری بدهید: <code>python 01_echo_server.py 5050</code> یا <code>--port 5050</code>.</td></tr><tr><td><code>ConnectionRefusedError: [Errno 111] Connection refused</code><br>(<bdi dir="ltr">macOS: Errno 61</bdi> · ویندوز: WinError 10061)</td><td>روی آن IP و پورت کسی گوش نمی‌دهد.</td><td>سرور اجراست؟ پورت یکی است؟ اگر از ماشین دیگری وصل می‌شوید، سرور باید با <code>--host 0.0.0.0</code> اجرا شده باشد.</td></tr><tr><td><code>TypeError: a bytes-like object is required, not 'str'</code></td><td>یک رشتهٔ متنی به <code>sendall</code> داده شده.</td><td>قبل از ارسال <code>.encode("utf-8")</code> و بعد از دریافت <code>.decode("utf-8")</code>.</td></tr><tr><td><bdi dir="ltr">Ctrl+C</bdi> سرور را روی ویندوز نمی‌بندد</td><td>در ویندوز، فراخوانی <code>accept()</code> در حال انتظار ممکن است تا رسیدن اتصال بعدی به <bdi dir="ltr">Ctrl+C</bdi> واکنش نشان ندهد.</td><td><bdi dir="ltr">Ctrl+Break</bdi> بزنید یا پنجره را ببندید. (گیرندهٔ UDP با Timeout کوتاه نوشته شده و این مشکل را ندارد.)</td></tr><tr><td>حروف فارسی در ترمینال ویندوز به‌هم‌ریخته یا علامت سؤال است</td><td>Codepage قدیمی کنسول.</td><td>از Windows Terminal استفاده کنید یا پیش از اجرا <code>chcp 65001</code> بزنید. برای دمو می‌توانید پیام‌های انگلیسی بفرستید.</td></tr></tbody></table>
+<h1>اگر زودتر تمام کردید</h1><ol class='bul'><li><b>پیام خصوصی</b>: دستور <code>/msg reza سلام</code> پیام را فقط برای reza بفرستد. راهنمایی: برای پیدا کردن Socket یک اسم، روی <code>clients.items()</code> زیر Lock جست‌وجو کنید.</li><li><b>اسم تکراری</b>: اگر اسم انتخاب‌شده آنلاین است، دوباره اسم بپرسید. نکتهٔ مهم: بررسی و ثبت باید هر دو زیر یک Lock و در یک قدم انجام شوند، وگرنه دو نفر هم‌زمان می‌توانند یک اسم را بگیرند.</li><li><b>خروج مؤدبانه</b>: دستور <code>/quit</code> اتصال را از سمت سرور ببندد.</li><li><b>Timeout</b>: کلاینتی که پنج دقیقه هیچ پیامی نفرستاده قطع شود. راهنمایی: <code>conn.settimeout(300)</code> و گرفتن <code>TimeoutError</code> (در پایتون‌های قدیمی‌تر <code>socket.timeout</code>).</li><li><b>Framing با طول‌پیشوند</b>: به‌جای خط جدید، هر پیام با چهار بایت طول شروع شود: <code>struct.pack("!I", len(data))</code>. یک تابع <code>recv_exactly(n)</code> بنویسید که تا رسیدن دقیقاً n بایت، recv را تکرار کند.</li><li><b>بدون Thread</b>: سرور را با <code>asyncio.start_server</code> بازنویسی کنید. ساختار کد تقریباً همان می‌ماند، ولی به‌جای Thread از <code>async def</code> و <code>await reader.readline()</code> استفاده می‌شود.</li></ol>
+<h1>برای ادامه</h1><ul class='refs'><li><span class='en refname' dir='ltr'>Beej's Guide to Network Programming</span><br><a dir='ltr' href='https://beej.us/guide/bgnet/'>https://beej.us/guide/bgnet/</a></li><li><span class='en refname' dir='ltr'>Python — Socket Programming HOWTO</span><br><a dir='ltr' href='https://docs.python.org/3/howto/sockets.html'>https://docs.python.org/3/howto/sockets.html</a></li><li><span class='en refname' dir='ltr'>Python — asyncio Streams</span> (برای چالش آخر)<br><a dir='ltr' href='https://docs.python.org/3/library/asyncio-stream.html'>https://docs.python.org/3/library/asyncio-stream.html</a></li></ul><p class='muted'>راه‌حل مرجع (<code>solution_server.py</code>) بعد از جلسه همراه با بقیهٔ کدها در اختیارتان قرار می‌گیرد.</p>
+</body></html>
