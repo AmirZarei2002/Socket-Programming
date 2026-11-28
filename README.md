@@ -19,7 +19,7 @@
 | `demo/chat_client.py` | کلاینت چت برای همهٔ سیستم‌عامل‌ها (جایگزین nc) |
 | `demo/05_raw_http.py` | فرستادن درخواست HTTP با دست روی یک Socket |
 | `exercise/starter_server.py` | کد شروع تمرین با سه TODO |
-| `exercise/solution_server.py` | راه‌حل مرجع تمرین |
+| `exercise/solution_server.py` | راه‌حل مرجع تمرین (بعد از جلسه اضافه می‌شود) |
 | `exercise/chat_client.py` | همان کلاینت چت، برای راحتی کنار تمرین |
 
 ## اجرای سریع

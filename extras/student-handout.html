@@ -102,13 +102,12 @@ python<span class="w"> </span>chat_client.py<span class="w">           </span><s
 <span class="c1"># macOS / Linux: instead of chat_client.py you can also use:  nc 127.0.0.1 5000</span>
 </pre>
 <h1>مسئله</h1><p>چت‌سروری که در دمو دیدید هر کاربر را با نشانی <code>ip:port</code> نمایش می‌دهد و راهی برای دیدن فهرست حاضران ندارد. کار شما این است که همین سرور را طوری تغییر دهید که هر کاربر با یک اسم مستعار وارد شود و بتواند با دستور <code>/users</code> ببیند چه کسانی آنلاین‌اند.</p><ul class='bul'><li><b>TODO 1 — اسم مستعار:</b> وقتی کلاینتی وصل شد، پیش از ثبت او در فهرست، پیام <code>Choose a nickname:</code> را برایش بفرستید و پاسخش را بخوانید. اگر پاسخ خالی بود، همان <code>ip:port</code> بماند. از آن به بعد پیام‌های او و اعلان‌های ورود و خروجش با این اسم نمایش داده شوند.</li><li><b>TODO 2 — دستور /users:</b> اگر کاربری دقیقاً <code>/users</code> فرستاد، فهرست اسم‌های آنلاین فقط برای خود او فرستاده شود، مثلاً <code>online (2): reza, sara</code>، و این دستور برای بقیه پخش نشود.</li><li><b>TODO 3 — اختیاری:</b> اگر خطی با <code>/</code> شروع شد ولی دستور شناخته‌شده‌ای نبود، فقط برای خود فرستنده پیام <code>unknown command</code> برگردد.</li></ul>
-<h1>قدم‌ها</h1><ol class='bul'><li>فایل <code>exercise/starter_server.py</code> را در ویرایشگر باز کنید و کلمهٔ TODO را جست‌وجو کنید. فقط تابع <code>handle_client</code> تغییر می‌کند.</li><li>سرور را اجرا کنید: <code>python starter_server.py</code>. در دو پنجرهٔ دیگر <code>python chat_client.py</code> را اجرا کنید و مطمئن شوید چت معمولی کار می‌کند.</li><li>TODO 1: درست قبل از بلوک <code>with clients_lock:</code> با <code>send_line</code> اسم را بپرسید و با <code>read_line(reader)</code> جواب را بخوانید. اگر <code>None</code> برگشت، <code>reader</code> و <code>conn</code> را ببندید و <code>return</code> کنید. اگر رشتهٔ خالی نبود، آن را در <code>name</code> بگذارید.</li><li>سرور را با <bdi dir="ltr">Ctrl+C</bdi> ببندید، دوباره اجرا کنید و با دو کلاینت امتحان کنید.</li><li>TODO 2: در حلقهٔ اصلی، پیش از <code>broadcast</code>، بررسی کنید آیا <code>text == "/users"</code>. اسم‌ها را زیر <code>clients_lock</code> در یک فهرست کپی کنید، بیرون از Lock با <code>send_line(conn, ...)</code> بفرستید و <code>continue</code> بزنید.</li><li>دوباره اجرا و امتحان کنید. اگر وقت ماند، سراغ TODO 3 بروید.</li></ol>
+<h1>قدم‌ها</h1><ol class='bul'><li>فایل <code>exercise/starter_server.py</code> را در ویرایشگر باز کنید و کلمهٔ TODO را جست‌وجو کنید. فقط تابع <code>handle_client</code> تغییر می‌کند.</li><li>سرور را اجرا کنید: <code>python starter_server.py</code>. در دو پنجرهٔ دیگر <code>python chat_client.py</code> را اجرا کنید و مطمئن شوید چت معمولی کار می‌کند.</li><li>TODO 1: درست قبل از بلوک <code>with clients_lock:</code> با <code>send_line</code> اسم را بپرسید و با <code>read_line(reader)</code> جواب را بخوانید. اگر <code>None</code> برگشت، <code>reader</code> و <code>conn</code> را ببندید و <code>return</code> کنید. اگر رشتهٔ خالی نبود، آن را در <code>name</code> بگذارید.</li><li>سرور را با <bdi dir="ltr">Ctrl+C</bdi> ببندید (در ویندوز <bdi dir="ltr">Ctrl+Break</bdi> یا بستن پنجره)، دوباره اجرا کنید و با دو کلاینت امتحان کنید.</li><li>TODO 2: در حلقهٔ اصلی، پیش از <code>broadcast</code>، بررسی کنید آیا <code>text == "/users"</code>. اسم‌ها را زیر <code>clients_lock</code> در یک فهرست کپی کنید، بیرون از Lock با <code>send_line(conn, ...)</code> بفرستید و <code>continue</code> بزنید.</li><li>دوباره اجرا و امتحان کنید. اگر وقت ماند، سراغ TODO 3 بروید.</li></ol>
 <p>ابزارهایی که در فایل آماده‌اند و لازم نیست خودتان بنویسید:</p><table class='tbl'><tbody><tr><td><code>send_line(conn, text)</code></td><td>یک پیام (یک خط) را برای یک کلاینت می‌فرستد</td></tr><tr><td><code>read_line(reader)</code></td><td>یک پیام را می‌خواند؛ اگر کلاینت رفته باشد <code>None</code> برمی‌گرداند</td></tr><tr><td><code>broadcast(text, sender=conn)</code></td><td>پیام را برای همه به‌جز فرستنده می‌فرستد</td></tr><tr><td><code>clients</code> و <code>clients_lock</code></td><td>فهرست مشترک کلاینت‌ها (Socket ← اسم) و قفل آن</td></tr></tbody></table>
 <h1>خروجی مورد انتظار</h1><div class="term"><pre dir="ltr">$ python chat_client.py                 # first client
 [client] connected 127.0.0.1:54962 -&gt; 127.0.0.1:5000  (Ctrl+C to quit)
 Choose a nickname:
 sara
-welcome, sara! commands: /users
 * reza joined
 /users
 online (2): reza, sara
@@ -119,7 +118,6 @@ unknown command: /foo
 $ nc 127.0.0.1 5000                      # second client
 Choose a nickname:
 reza
-welcome, reza! commands: /users
 [sara] salam!
 * sara left
 
